@@ -86,6 +86,8 @@ public class NationalFinalIssueController {
             rec.setUpdateTime(LocalDateTime.now());
             try {
                 finalIssueMapper.updateById(rec);
+                jdbc.update("UPDATE passport_application SET status='REJECTED', update_time=NOW() "
+                        + "WHERE application_no=? AND deleted=0 AND status<>'ISSUED'", no);
             } catch (Exception e) {
                 throw new BizException(500, "驳回结果保存失败：" + e.getMessage());
             }

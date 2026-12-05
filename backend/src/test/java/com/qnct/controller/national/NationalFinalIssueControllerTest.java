@@ -168,6 +168,8 @@ class NationalFinalIssueControllerTest {
         ArgumentCaptor<NatFinalIssue> captor = ArgumentCaptor.forClass(NatFinalIssue.class);
         verify(finalIssueMapper).updateById(captor.capture());
         assertEquals("REJECTED", captor.getValue().getStatus());
+        verify(jdbc).update(contains("UPDATE passport_application SET status='REJECTED'"),
+                eq(APPLICATION_NO));
     }
 
     private NatFinalIssue pendingRecord() {

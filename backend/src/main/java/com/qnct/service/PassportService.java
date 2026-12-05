@@ -86,6 +86,7 @@ public class PassportService {
         passportMapper.updateById(p);
 
         Map<String, Object> m = new LinkedHashMap<>();
+        m.put("passportId", p.getId());
         m.put("passportNo", no);
         m.put("verifyToken", token);
         m.put("hashValue", p.getHashValue());
